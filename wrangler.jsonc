@@ -1,0 +1,13 @@
+cat << 'EOF' > wrangler.jsonc
+{
+  // Cloudflare Workers 静态资源站点配置
+  // 构建命令由 Workers 构建设置提供：hugo --gc --minify
+  // 部署命令需设置为：npx wrangler deploy
+  "name": "my-blog",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
+EOF

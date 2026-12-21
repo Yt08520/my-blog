@@ -1,0 +1,61 @@
+baseURL = 'https://www.netlabnote.top/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+timeZone = 'Asia/Shanghai'
+title = 'NetLabNote 个人博客'
+theme = 'solitude'
+
+[pagination]
+  pagerSize = 10
+
+# Solitude 的搜索框依赖首页多生成一份搜索索引，这行别删
+[outputs]
+  home = ['HTML', 'RSS', 'Search', 'Links']
+
+[params]
+  description = '记录我的技术折腾、学习笔记与生活思考'
+
+  [params.author]
+    name = 'NetLabNote'
+
+  [params.solitude]
+    # 顶部导航栏显示的站点名
+    [params.solitude.site]
+      [params.solitude.site.name]
+        class = 'text'
+        custom = 'NetLabNote'
+
+    # 首页顶部的大标题和一句话介绍
+    [params.solitude.hometop]
+      [params.solitude.hometop.banner]
+        title = 'Hi，欢迎来到我的博客'
+        desc = '这是我用 Hugo + Cloudflare 免费搭建的个人空间。'
+
+    # 侧栏卡片里「运行时间」的起点
+    [params.solitude.aside]
+      [params.solitude.aside.siteinfo]
+        runtime = '2026-12-01 00:00:00'
+
+[[menu.main]]
+  identifier = 'posts'
+  name = '文章'
+  pageRef = '/posts/'
+  weight = 10
+
+[[menu.main]]
+  identifier = 'categories'
+  name = '分类'
+  pageRef = '/categories/'
+  weight = 20
+
+[[menu.main]]
+  identifier = 'tags'
+  name = '标签'
+  pageRef = '/tags/'
+  weight = 30
+
+[[menu.main]]
+  identifier = 'archives'
+  name = '归档'
+  pageRef = '/archives/'
+  weight = 40
